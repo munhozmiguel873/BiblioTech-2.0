@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - BiblioTech</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main>
+        <section class="card">
+            <h1>Cadastro</h1>
+
+            <form id="register-form">
+
+                <label for="register-name">Nome</label>
+                <input id="register-name" type="text" required>
+
+                <label for="register-email">Email</label>
+                <input id="register-email" type="email" required>
+
+                <label for="register-password">Senha</label>
+                <input id="register-password" type="password" required minlength="4">
+
+                <label for="register-role">Tipo</label>
+                <select id="register-role" required>
+                    <option value="cliente" selected>Cliente</option>
+                    <option value="admin">Admin</option>
+                </select>
+
+                <button type="submit">Salvar</button>
+
+            </form>
+
+            <p>
+                Já tem conta?
+                <a href="index.html">Voltar ao login</a>
+            </p>
+
+            <p id="register-error" class="error"></p>
+
+        </section>
+    </main>
+
+    <script src="autenticacao.js"></script>
+</body>
+
+</html>

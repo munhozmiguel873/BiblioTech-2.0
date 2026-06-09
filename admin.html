@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Empréstimos</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .emprestimo-card { display:flex; gap:12px; align-items:flex-start; margin-bottom:16px; }
+    .emprestimo-card img { width:80px; height:110px; object-fit:cover; border-radius:6px; }
+    .emprestimo-info h3 { margin:0 0 6px 0; }
+    .emprestimo-info p { margin:4px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <h1>Empréstimos</h1>
+      <div id="emprestimos-list"></div>
+      <p>
+        <button id="logout-button">Sair</button>
+        <button id="back">Voltar</button>
+      </p>
+    </section>
+  </main>
+  <script>
+    const usuarioLogado = JSON.parse(sessionStorage.getItem('usuarioLogado') || 'null');
+    if (!usuarioLogado || usuarioLogado.tipo !== 'admin') {
+      window.location.href = 'index.html';
+    }
+
+    const emprestimos = JSON.parse(localStorage.getItem('emprestimos') || '[]');
+    const container = document.getElementById('emprestimos-list');
+
+    if (!emprestimos.length) {
+      container.innerHTML = '<p>Nenhum empréstimo registrado.</p>';
+    } else {
+      emprestimos.forEach(item => {
+        const foto = item.foto || 'https://via.placeholder.com/80x110?text=Sem+foto';
+        const titulo = item.titulo || item.livro || 'Título desconhecido';
+        const usuario = item.usuario || item.usuarioNome || 'Usuário desconhecido';
+        const dataDev = item.dataDevolucao ? (new Date(item.dataDevolucao)).toLocaleDateString() : (item.data || 'N/A');
+
+        const card = document.createElement('div');
+        card.className = 'emprestimo-card';
+        card.innerHTML = `
+          <img src="${foto}" alt="Capa" />
+          <div class="emprestimo-info">
+            <h3>${titulo}</h3>
+            <p><strong>Quem pegou:</strong> ${usuario}</p>
+            <p><strong>Devolver até:</strong> ${dataDev}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('back').addEventListener('click', () => {
+      window.location.href = 'dashboard.html';
+    });
+
+    document.getElementById('logout-button').addEventListener('click', () => {
+      sessionStorage.removeItem('usuarioLogado');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
